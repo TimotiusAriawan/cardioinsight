@@ -22,4 +22,5 @@ docs/
 data/
 research/
 **/*.joblib
+!backend/ml_v2/artifacts/cvd_model.joblib
 

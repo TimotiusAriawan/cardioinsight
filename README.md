@@ -2,7 +2,7 @@
 
 A personal, noncommercial machine learning learning demo: Next.js frontend and Python FastAPI backend, using the actual frozen CatBoost classifier. Synthetic demonstration inputs only. This is not a medical device, a diagnosis, or a prediction of future heart attacks.
 
-**Release status: local integration verified; model upload and public deployment blocked.** This private source repository deliberately excludes all `.joblib` weights because redistribution/hosting rights remain unverified. Automatic approval review rejected the requested model upload. The original artifact and an ignored deployment copy remain available in the owner's local workspace. Do not deploy this source without first resolving model permissions and packaging the permitted artifact. There is no public production deployment to test yet.
+**Release status: local integration verified; deployment in progress under revised user authorization.** After the initial model-upload rejection, the owner explicitly withdrew the original licence-verification prerequisite and instructed deployment on 2026-12-02. The exact frozen model is prepared for renewed approval review and deployment; no dataset rows are included. This user authorization does not establish publisher permission: the dataset licence remains unverified. Actual production status is recorded in [docs/DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md).
 
 ## Model and measured performance
 
@@ -19,7 +19,7 @@ These are internal source-cohort results. No external/prospective clinical valid
 
 Use Node.js 22 and Python 3.12. Run the backend and frontend in separate terminals:
 
-The local deployment workspace already has its ignored model copy at `backend/ml_v2/artifacts/cvd_model.joblib`. A fresh clone intentionally lacks it and cannot perform inference. The original research artifact remains at `ml_v2/artifacts/cvd_model.joblib` in the owner's original project. Resolve redistribution/hosting permissions before adding weights to a remote repository or deployment.
+The deployment model is `backend/ml_v2/artifacts/cvd_model.joblib`. Its SHA-256 is checked before loading. The original research artifact remains unchanged at `ml_v2/artifacts/cvd_model.joblib` in the owner's original project. No raw dataset is required for inference.
 
 ```sh
 cd backend
@@ -69,9 +69,9 @@ For online verification, set `TEST_BASE_URL` to the production URL before runnin
 
 [vercel.json](vercel.json) uses Vercel Services to deploy `frontend/` (Next.js) and `backend/` (FastAPI) in one project. Use the personal **Hobby** workspace only. Do not buy resources or enable paid add-ons. Services is a beta feature; upstream behavior can change.
 
-The Python environment is fixed to 3.12 and the saved model's scientific dependency versions. The source package contains inference-related modules; the 25 KB model is currently local-only and excluded pending verified rights. CatBoost's transitive dependencies are substantial; the actual Vercel build and runtime must be checked before claiming compatibility. Do not replace inference with mocked output if a platform limit is encountered.
+The Python environment is fixed to 3.12 and the saved model's scientific dependency versions. The package contains inference-related modules and the unchanged 25 KB model. CatBoost's transitive dependencies are substantial; the actual Vercel build and runtime must be checked before claiming compatibility. Do not replace inference with mocked output if a platform limit is encountered.
 
-The new Vercel Hobby project exists but is deliberately not connected to GitHub yet, to prevent incomplete automatic releases. After model rights are resolved, package the permitted artifact, verify its hash, deploy and test it, and connect the repository using `vercel git connect https://github.com/TimotiusAriawan/cardioinsight --project cardioinsight --scope timotius3`. If Vercel requests GitHub application access, the account owner must approve it. Once connected, commits pushed to `main` create production deployments. For future changes:
+The Vercel Hobby project is `timotius3/cardioinsight`. The repository can be connected using `vercel git connect https://github.com/TimotiusAriawan/cardioinsight --project cardioinsight --scope timotius3`. If Vercel requests GitHub application access, the account owner must approve it. Once connected, commits pushed to `main` create production deployments. Verify the actual connection/deployment status in the status document. For future changes:
 
 1. Change application code, run API tests, production build and browser checks.
 2. Commit and push to `main` in the private GitHub repository.
@@ -82,7 +82,7 @@ For a manual deployment from the repository root, use `vercel deploy --prod --sc
 
 ## Data, rights and responsible scope
 
-Source: [Cardiovascular Disease dataset, Svetlana Ulianova](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset), version 1. Official API metadata checked on 2026-12-02 still reports **Unknown** for the licence. Permission to redistribute/host derived weights could not be independently verified; a personal/educational purpose does not itself establish those rights. The owner requested proceeding as a personal learning demo after disclosure, but automatic approval review rejected model upload under the original requirement to verify rights first. Weights and public release remain blocked. This repository makes no open-data or clinical-use rights claim.
+Source: [Cardiovascular Disease dataset, Svetlana Ulianova](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset), version 1. Official API metadata checked on 2026-12-02 still reports **Unknown** for the licence. Derived-model redistribution/hosting rights have not been independently verified; this is not a finding that deployment is legally prohibited. The initial automatic approval rejection referenced the owner's original rights-verification prerequisite. The owner subsequently explicitly withdrew that prerequisite and instructed deployment as a personal learning demo. Renewed action review is required before upload. No publisher permission, open-data licence or clinical-use rights are asserted.
 
 Raw datasets, source/test rows, real patient records, research caches, notebooks, credentials, virtual environments and legacy model bundles are excluded. The examples are explicitly synthetic, authored for testing; they were not copied from source records. No source data is downloaded at runtime or build time.
 

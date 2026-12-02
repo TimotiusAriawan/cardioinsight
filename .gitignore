@@ -34,7 +34,8 @@ research/
 **/hosts.yml
 *.joblib
 **/*.joblib
-# All weights stay local until redistribution/hosting rights are verified.
+# Only the unchanged inference artifact is included under revised deployment authorization.
+!backend/ml_v2/artifacts/cvd_model.joblib
 
 
 .vercel
