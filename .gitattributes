@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.joblib binary
+# Preserve the exact frozen research module bytes used by the serialized model.
+backend/ml_v2/*.py -text

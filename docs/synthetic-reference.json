@@ -1,0 +1,55 @@
+{
+  "description": "Hand-authored synthetic demonstrations, not source dataset or patient records. Age is in days.",
+  "cases": [
+    {
+      "name": "synthetic-profile-a",
+      "input": {
+        "age": 18262.5,
+        "gender": 1,
+        "height": 170,
+        "weight": 75,
+        "ap_hi": 130,
+        "ap_lo": 85,
+        "cholesterol": 1,
+        "gluc": 1,
+        "smoke": 0,
+        "alco": 0,
+        "active": 1
+      },
+      "expected": {
+        "model_version": "2.0.0-research.1",
+        "target": "recorded_cardiovascular_disease",
+        "cvd_probability": 0.4983559660961463,
+        "cvd_present": 0,
+        "classification_threshold": 0.525,
+        "warnings": []
+      }
+    },
+    {
+      "name": "synthetic-profile-b",
+      "input": {
+        "age": 21915,
+        "gender": 2,
+        "height": 175,
+        "weight": 95,
+        "ap_hi": 160,
+        "ap_lo": 95,
+        "cholesterol": 3,
+        "gluc": 2,
+        "smoke": 1,
+        "alco": 0,
+        "active": 0
+      },
+      "expected": {
+        "model_version": "2.0.0-research.1",
+        "target": "recorded_cardiovascular_disease",
+        "cvd_probability": 0.870626885573151,
+        "cvd_present": 1,
+        "classification_threshold": 0.525,
+        "warnings": []
+      }
+    }
+  ],
+  "artifact_sha256": "00a0daf62b93c8d8c62fbe078750aa0d2f4f16af3bea54f2317739599eea04db",
+  "reference_origin": "Original frozen research artifact and inference implementation; synthetic inputs only. No training or final-test evaluation."
+}

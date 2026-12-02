@@ -1,0 +1,390 @@
+{
+  "model_version": "2.0.0-research.1",
+  "target": "cardio",
+  "target_semantics": "recorded presence or absence of CVD, not future heart attack risk",
+  "feature_order": [
+    "age",
+    "gender",
+    "height",
+    "weight",
+    "ap_hi",
+    "ap_lo",
+    "cholesterol",
+    "gluc",
+    "smoke",
+    "alco",
+    "active"
+  ],
+  "category_mappings": {
+    "gender": {
+      "1": "source code 1; sex meaning unverified",
+      "2": "source code 2; sex meaning unverified"
+    },
+    "cholesterol": {
+      "1": "normal",
+      "2": "above normal",
+      "3": "well above normal"
+    },
+    "gluc": {
+      "1": "normal",
+      "2": "above normal",
+      "3": "well above normal"
+    },
+    "smoke": {
+      "0": "binary source code 0",
+      "1": "binary source code 1"
+    },
+    "alco": {
+      "0": "binary source code 0",
+      "1": "binary source code 1"
+    },
+    "active": {
+      "0": "binary source code 0",
+      "1": "binary source code 1"
+    },
+    "cardio": {
+      "0": "recorded absence of CVD",
+      "1": "recorded presence of CVD"
+    }
+  },
+  "age_input_unit": "days",
+  "age_transform": "age_years = age / 365.25",
+  "units": {
+    "height": "cm",
+    "weight": "kg",
+    "ap_hi": "mmHg",
+    "ap_lo": "mmHg"
+  },
+  "quality_bounds": {
+    "age": [
+      6574.5,
+      36525.0
+    ],
+    "height": [
+      100,
+      250
+    ],
+    "weight": [
+      30,
+      300
+    ],
+    "ap_hi": [
+      50,
+      300
+    ],
+    "ap_lo": [
+      30,
+      200
+    ]
+  },
+  "schema": {
+    "age": {
+      "type": "number",
+      "required": true,
+      "range": [
+        6574.5,
+        36525.0
+      ]
+    },
+    "gender": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "height": {
+      "type": "number",
+      "required": true,
+      "range": [
+        100,
+        250
+      ]
+    },
+    "weight": {
+      "type": "number",
+      "required": true,
+      "range": [
+        30,
+        300
+      ]
+    },
+    "ap_hi": {
+      "type": "number",
+      "required": true,
+      "range": [
+        50,
+        300
+      ]
+    },
+    "ap_lo": {
+      "type": "number",
+      "required": true,
+      "range": [
+        30,
+        200
+      ]
+    },
+    "cholesterol": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "gluc": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "smoke": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "alco": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "active": {
+      "type": "number",
+      "required": true,
+      "enum": [
+        0,
+        1
+      ]
+    }
+  },
+  "development_ranges": {
+    "age": [
+      10798.0,
+      23692.0
+    ],
+    "gender": [
+      1.0,
+      2.0
+    ],
+    "height": [
+      57.0,
+      250.0
+    ],
+    "weight": [
+      10.0,
+      200.0
+    ],
+    "ap_hi": [
+      -140.0,
+      16020.0
+    ],
+    "ap_lo": [
+      0.0,
+      11000.0
+    ],
+    "cholesterol": [
+      1.0,
+      3.0
+    ],
+    "gluc": [
+      1.0,
+      3.0
+    ],
+    "smoke": [
+      0.0,
+      1.0
+    ],
+    "alco": [
+      0.0,
+      1.0
+    ],
+    "active": [
+      0.0,
+      1.0
+    ]
+  },
+  "classifier": "CatBoost",
+  "engineered": false,
+  "calibration": "none",
+  "classification_threshold": 0.525,
+  "dataset_sha256": "21a705d23381b0dfd6a6416da701b490744f1fc3b47e9ff3db3968c420ffa10c",
+  "dataset_version": 1,
+  "license": "Unknown",
+  "dependencies": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9",
+    "seaborn": "0.13.2",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "shap": "0.54.1",
+    "threadpoolctl": "3.7.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.2.0",
+    "pytest": "9.2.0"
+  },
+  "created_at_utc": "2026-11-30T10:46:25.850583+00:00",
+  "seed": 20261130,
+  "threads": 2,
+  "stopping_iterations": 146,
+  "evaluation_metadata": {
+    "cv": {
+      "family": "CatBoost",
+      "engineered": false,
+      "params": {
+        "learning_rate": 0.1237785814581193,
+        "iterations": 500,
+        "depth": 3,
+        "l2_leaf_reg": 13.217550318285271,
+        "random_strength": 0.9840610703407003
+      },
+      "early_stop": true,
+      "key": "tuned_CatBoost_5",
+      "train_accuracy_mean": 0.7316960957815394,
+      "train_accuracy_std": 0.0014267085264592484,
+      "train_balanced_accuracy_mean": 0.7316721956903949,
+      "train_balanced_accuracy_std": 0.0014259471892058314,
+      "train_precision_mean": 0.7518959858342681,
+      "train_precision_std": 0.0024311118948791587,
+      "train_recall_mean": 0.6911427969060502,
+      "train_recall_std": 0.0020385089956086407,
+      "train_specificity_mean": 0.7722015944747398,
+      "train_specificity_std": 0.003228219006928813,
+      "train_f1_mean": 0.7202369228754747,
+      "train_f1_std": 0.0013065696430972673,
+      "train_roc_auc_mean": 0.8019484254716321,
+      "train_roc_auc_std": 0.0013494291756672163,
+      "train_pr_auc_ap_mean": 0.7896596286809088,
+      "train_pr_auc_ap_std": 0.0028651521410617852,
+      "train_brier_mean": 0.18076569833585482,
+      "train_brier_std": 0.0005651110020947938,
+      "train_log_loss_mean": 0.5409378962483146,
+      "train_log_loss_std": 0.001444310967783483,
+      "train_tn_mean": 17307.2,
+      "train_tn_std": 72.38577208264066,
+      "train_fp_mean": 5105.6,
+      "train_fp_std": 72.34500673854416,
+      "train_fn_mean": 6914.2,
+      "train_fn_std": 45.46647116282503,
+      "train_tp_mean": 15472.2,
+      "train_tp_std": 46.01304162952065,
+      "validation_accuracy_mean": 0.7289593689249163,
+      "validation_accuracy_std": 0.0043273747502198,
+      "validation_balanced_accuracy_mean": 0.7289357644284681,
+      "validation_balanced_accuracy_std": 0.00432741122496296,
+      "validation_precision_mean": 0.7487540907580582,
+      "validation_precision_std": 0.004634746982250965,
+      "validation_recall_mean": 0.6887041242736618,
+      "validation_recall_std": 0.006732647195068538,
+      "validation_specificity_mean": 0.7691674045832742,
+      "validation_specificity_std": 0.005126529264898961,
+      "validation_f1_mean": 0.7174632002827828,
+      "validation_f1_std": 0.004957682108579321,
+      "validation_roc_auc_mean": 0.7978787053219923,
+      "validation_roc_auc_std": 0.0037392939280003487,
+      "validation_pr_auc_ap_mean": 0.7804589556158823,
+      "validation_pr_auc_ap_std": 0.005035598428866866,
+      "validation_brier_mean": 0.18230912583619902,
+      "validation_brier_std": 0.0017518622948846773,
+      "validation_log_loss_mean": 0.5450019709096015,
+      "validation_log_loss_std": 0.003978782443394751,
+      "validation_tn_mean": 4309.8,
+      "validation_tn_std": 28.951683888851786,
+      "validation_fp_mean": 1293.4,
+      "validation_fp_std": 28.658332121740788,
+      "validation_fn_mean": 1742.2,
+      "validation_fn_std": 37.7650632198597,
+      "validation_tp_mean": 3854.4,
+      "validation_tp_std": 37.487331193351174,
+      "auc_generalization_gap": 0.0040697201496397994,
+      "selection_rule": "Within .001 of highest development CV AUC, smallest train-validation AUC gap, then Brier",
+      "top_families_optimized": [
+        "CatBoost",
+        "HistGradientBoosting",
+        "LightGBM"
+      ],
+      "trials_per_family": 6
+    },
+    "calibration": {
+      "method": "none",
+      "threshold": 0.525,
+      "threshold_objective": "Maximum development cross-fitted OOF balanced accuracy on .005 grid; tie closest to .5; exploratory, not clinically optimal",
+      "comparison": {
+        "isotonic": {
+          "brier": 0.18240475594818353,
+          "log_loss": 0.54904837547279
+        },
+        "none": {
+          "brier": 0.18230912583619907,
+          "log_loss": 0.5450019709096015
+        },
+        "sigmoid": {
+          "brier": 0.18231070359749502,
+          "log_loss": 0.5450032134772728
+        }
+      },
+      "calibration_rule": "Brier improvement >=.0001 with no increase in cross-fitted log loss",
+      "limitation": "OOF calibrator cross-fitting is development-only, not fully nested model-selection evaluation; other folds' base models share training observations. Final test remains untouched.",
+      "selected_oof_metrics": {
+        "accuracy": 0.7296558867122627,
+        "balanced_accuracy": 0.7296174984004015,
+        "precision": 0.7638021689122576,
+        "recall": 0.6644748597362684,
+        "specificity": 0.7947601370645345,
+        "f1": 0.710684732547251,
+        "roc_auc": 0.7978666043171394,
+        "pr_auc_ap": 0.7805169326918966,
+        "brier": 0.18230909895670339,
+        "log_loss": 0.5450019068294968,
+        "tn": 22266,
+        "fp": 5750,
+        "fn": 9389,
+        "tp": 18594
+      }
+    },
+    "final_test_results": "ml_v2/reports/final_test_evaluation.json",
+    "split_sha256": "777be8f617ea1dc75790d37e21d4ffc076674e5557f228c2a5d31727e0e97978",
+    "final_evaluation": "ml_v2/reports/final_test_evaluation.json",
+    "dataset_audit": "ml_v2/reports/dataset_audit.json"
+  },
+  "transformed_feature_order": [
+    "age_years",
+    "height",
+    "weight",
+    "ap_hi",
+    "ap_lo",
+    "gender_1.0",
+    "gender_2.0",
+    "cholesterol_1.0",
+    "cholesterol_2.0",
+    "cholesterol_3.0",
+    "gluc_1.0",
+    "gluc_2.0",
+    "gluc_3.0",
+    "smoke_0.0",
+    "smoke_1.0",
+    "alco_0.0",
+    "alco_1.0",
+    "active_0.0",
+    "active_1.0"
+  ]
+}

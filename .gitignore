@@ -1,0 +1,41 @@
+# Local tools, credentials and generated output
+**/node_modules/
+**/.next/
+**/.vercel/
+**/.env*
+!**/.env.example
+.venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/*.tsbuildinfo
+**/outputs/
+**/test-results/
+**/playwright-report/
+**/*.log
+.deployment-tools/
+# Research, raw data and patient records never belong in this repository.
+data/
+datasets/
+reports/
+research/
+**/*.csv
+**/*.npy
+**/*.npz
+**/*.sqlite*
+**/*.ipynb
+**/*.zip
+**/*patient*.json
+**/*.pem
+**/*.key
+**/*credentials*
+**/auth.json
+**/hosts.yml
+*.joblib
+**/*.joblib
+# All weights stay local until redistribution/hosting rights are verified.
+
+
+.vercel
+.env*

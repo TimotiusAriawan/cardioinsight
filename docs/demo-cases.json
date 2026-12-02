@@ -1,0 +1,14 @@
+{
+  "description": "Hand-authored synthetic demonstrations, not source dataset or patient records. Age is in days.",
+  "cases": [
+    {
+      "name": "synthetic-profile-a",
+      "input": { "age": 18262.5, "gender": 1, "height": 170, "weight": 75, "ap_hi": 130, "ap_lo": 85, "cholesterol": 1, "gluc": 1, "smoke": 0, "alco": 0, "active": 1 }
+    },
+    {
+      "name": "synthetic-profile-b",
+      "input": { "age": 21915, "gender": 2, "height": 175, "weight": 95, "ap_hi": 160, "ap_lo": 95, "cholesterol": 3, "gluc": 2, "smoke": 1, "alco": 0, "active": 0 }
+    }
+  ]
+}
+
