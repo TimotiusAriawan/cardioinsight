@@ -11,10 +11,11 @@
       "root": "backend/",
       "framework": "fastapi",
       "entrypoint": "main:app",
+      "buildCommand": "python build_runtime.py",
       "functions": {
         "main.py": {
           "maxDuration": 60,
-          "excludeFiles": "{tests/**,.venv/**,__pycache__/**,**/__pycache__/**}"
+          "excludeFiles": "{tests/**,build_runtime.py,.venv/**,__pycache__/**,**/__pycache__/**}"
         }
       }
     }
