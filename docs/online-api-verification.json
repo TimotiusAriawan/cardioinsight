@@ -1,0 +1,539 @@
+{
+  "base_url": "https://cardioinsights.vercel.app",
+  "checked_at_utc": "2026-12-02T14:51:56.844026+00:00",
+  "authentication": "No cookies, login session, authorization headers or Vercel bypass",
+  "checks": [
+    {
+      "name": "Public frontend",
+      "path": "/",
+      "status": 200,
+      "milliseconds": 1516.0,
+      "final_url": "https://cardioinsights.vercel.app/",
+      "cache_control": "public, max-age=0, must-revalidate",
+      "body": null
+    },
+    {
+      "name": "Health before first inference",
+      "path": "/api/health",
+      "status": 200,
+      "milliseconds": 1016.0,
+      "final_url": "https://cardioinsights.vercel.app/api/health",
+      "cache_control": "no-store",
+      "body": {
+        "status": "alive",
+        "model_loaded": false,
+        "model_version": "2.0.0-research.1"
+      }
+    },
+    {
+      "name": "Actual inference synthetic-profile-a",
+      "path": "/api/predict",
+      "status": 200,
+      "milliseconds": 5015.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "model_version": "2.0.0-research.1",
+        "target": "recorded_cardiovascular_disease",
+        "cvd_probability": 0.4983559660961463,
+        "cvd_present": 0,
+        "classification_threshold": 0.525,
+        "warnings": []
+      }
+    },
+    {
+      "name": "Actual inference synthetic-profile-b",
+      "path": "/api/predict",
+      "status": 200,
+      "milliseconds": 813.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "model_version": "2.0.0-research.1",
+        "target": "recorded_cardiovascular_disease",
+        "cvd_probability": 0.870626885573151,
+        "cvd_present": 1,
+        "classification_threshold": 0.525,
+        "warnings": []
+      }
+    },
+    {
+      "name": "Frozen CatBoost readiness",
+      "path": "/api/ready",
+      "status": 200,
+      "milliseconds": 672.0,
+      "final_url": "https://cardioinsights.vercel.app/api/ready",
+      "cache_control": "no-store",
+      "body": {
+        "status": "ready",
+        "classifier": "CatBoostClassifier",
+        "trees": 146,
+        "model_version": "2.0.0-research.1",
+        "model_sha256": "00a0daf62b93c8d8c62fbe078750aa0d2f4f16af3bea54f2317739599eea04db",
+        "classification_threshold": 0.525
+      }
+    },
+    {
+      "name": "Repeat inference",
+      "path": "/api/predict",
+      "status": 200,
+      "milliseconds": 687.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "model_version": "2.0.0-research.1",
+        "target": "recorded_cardiovascular_disease",
+        "cvd_probability": 0.4983559660961463,
+        "cvd_present": 0,
+        "classification_threshold": 0.525,
+        "warnings": []
+      }
+    },
+    {
+      "name": "Age sent in years",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 453.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "age",
+            "message": "Input should be greater than or equal to 6574.5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wrong pressure order",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 453.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "",
+            "message": "Value error, Systolic pressure must exceed diastolic pressure; verify the measurements"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unknown category",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 672.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "gender",
+            "message": "Input should be less than or equal to 2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Numeric string",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 453.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "weight",
+            "message": "Input should be a valid number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boolean input",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 719.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "active",
+            "message": "Input should be a valid integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Extra field",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 578.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "private_record",
+            "message": "Extra inputs are not permitted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Malformed JSON",
+      "path": "/api/predict",
+      "status": 422,
+      "milliseconds": 516.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Invalid demonstration input.",
+        "issues": [
+          {
+            "field": "29",
+            "message": "JSON decode error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Oversized request",
+      "path": "/api/predict",
+      "status": 413,
+      "milliseconds": 1015.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Request exceeds the demo's 8 KB limit."
+      }
+    },
+    {
+      "name": "Wrong method",
+      "path": "/api/predict",
+      "status": 405,
+      "milliseconds": 594.0,
+      "final_url": "https://cardioinsights.vercel.app/api/predict",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Method Not Allowed"
+      }
+    },
+    {
+      "name": "Unknown API route",
+      "path": "/api/missing",
+      "status": 404,
+      "milliseconds": 531.0,
+      "final_url": "https://cardioinsights.vercel.app/api/missing",
+      "cache_control": "no-store",
+      "body": {
+        "detail": "Not Found"
+      }
+    },
+    {
+      "name": "API documentation",
+      "path": "/api/openapi.json",
+      "status": 200,
+      "milliseconds": 516.0,
+      "final_url": "https://cardioinsights.vercel.app/api/openapi.json",
+      "cache_control": "no-store",
+      "body": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "CardioInsight V2 research demo API",
+          "description": "Synthetic demonstration inputs only. Predicts the source's recorded CVD label; not future heart attack risk or a diagnosis.",
+          "version": "2.0.0"
+        },
+        "paths": {
+          "/api/health": {
+            "get": {
+              "summary": "Health",
+              "operationId": "health_api_health_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/ready": {
+            "get": {
+              "summary": "Ready",
+              "operationId": "ready_api_ready_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/predict": {
+            "post": {
+              "summary": "Predict",
+              "operationId": "predict_api_predict_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Patient"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Prediction"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Validation Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HTTPValidationError"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "schemas": {
+            "HTTPValidationError": {
+              "properties": {
+                "detail": {
+                  "items": {
+                    "$ref": "#/components/schemas/ValidationError"
+                  },
+                  "type": "array",
+                  "title": "Detail"
+                }
+              },
+              "type": "object",
+              "title": "HTTPValidationError"
+            },
+            "Patient": {
+              "properties": {
+                "age": {
+                  "type": "number",
+                  "maximum": 36525.0,
+                  "minimum": 6574.5,
+                  "title": "Age",
+                  "description": "Age in days, not years"
+                },
+                "gender": {
+                  "type": "integer",
+                  "maximum": 2.0,
+                  "minimum": 1.0,
+                  "title": "Gender",
+                  "description": "Original source code; sex names unverified"
+                },
+                "height": {
+                  "type": "number",
+                  "maximum": 250.0,
+                  "minimum": 100.0,
+                  "title": "Height",
+                  "description": "cm"
+                },
+                "weight": {
+                  "type": "number",
+                  "maximum": 300.0,
+                  "minimum": 30.0,
+                  "title": "Weight",
+                  "description": "kg"
+                },
+                "ap_hi": {
+                  "type": "number",
+                  "maximum": 300.0,
+                  "minimum": 50.0,
+                  "title": "Ap Hi",
+                  "description": "Systolic pressure, mmHg"
+                },
+                "ap_lo": {
+                  "type": "number",
+                  "maximum": 200.0,
+                  "minimum": 30.0,
+                  "title": "Ap Lo",
+                  "description": "Diastolic pressure, mmHg"
+                },
+                "cholesterol": {
+                  "type": "integer",
+                  "maximum": 3.0,
+                  "minimum": 1.0,
+                  "title": "Cholesterol"
+                },
+                "gluc": {
+                  "type": "integer",
+                  "maximum": 3.0,
+                  "minimum": 1.0,
+                  "title": "Gluc"
+                },
+                "smoke": {
+                  "type": "integer",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Smoke"
+                },
+                "alco": {
+                  "type": "integer",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Alco"
+                },
+                "active": {
+                  "type": "integer",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Active"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "age",
+                "gender",
+                "height",
+                "weight",
+                "ap_hi",
+                "ap_lo",
+                "cholesterol",
+                "gluc",
+                "smoke",
+                "alco",
+                "active"
+              ],
+              "title": "Patient"
+            },
+            "Prediction": {
+              "properties": {
+                "model_version": {
+                  "type": "string",
+                  "title": "Model Version"
+                },
+                "target": {
+                  "type": "string",
+                  "title": "Target"
+                },
+                "cvd_probability": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Cvd Probability"
+                },
+                "cvd_present": {
+                  "type": "integer",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Cvd Present"
+                },
+                "classification_threshold": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Classification Threshold"
+                },
+                "warnings": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Warnings"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "model_version",
+                "target",
+                "cvd_probability",
+                "cvd_present",
+                "classification_threshold",
+                "warnings"
+              ],
+              "title": "Prediction"
+            },
+            "ValidationError": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "model_identity": {
+    "status": "ready",
+    "classifier": "CatBoostClassifier",
+    "trees": 146,
+    "model_version": "2.0.0-research.1",
+    "model_sha256": "00a0daf62b93c8d8c62fbe078750aa0d2f4f16af3bea54f2317739599eea04db",
+    "classification_threshold": 0.525
+  }
+}

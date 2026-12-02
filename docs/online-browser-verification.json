@@ -1,0 +1,92 @@
+{
+  "baseURL": "https://cardioinsights.vercel.app",
+  "testedAt": "2026-12-02T14:53:38.494Z",
+  "checks": [
+    {
+      "name": "Unauthenticated website access",
+      "passed": true
+    },
+    {
+      "name": "Required fields and same-page navigation",
+      "passed": true
+    },
+    {
+      "name": "Pressure-order validation",
+      "passed": true
+    },
+    {
+      "name": "Actual CatBoost result and years-to-days request conversion",
+      "passed": true,
+      "detail": {
+        "firstBrowserPredictionMs": 422.20589999999993
+      }
+    },
+    {
+      "name": "Python readiness and frozen model identity",
+      "passed": true
+    },
+    {
+      "name": "Synthetic API parity: synthetic-profile-a",
+      "passed": true,
+      "detail": {
+        "milliseconds": 339.6402999999991
+      }
+    },
+    {
+      "name": "Synthetic API parity: synthetic-profile-b",
+      "passed": true,
+      "detail": {
+        "milliseconds": 307.90900000000147
+      }
+    },
+    {
+      "name": "API rejects age submitted in years",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow at 1440px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow at 768px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow at 390px",
+      "passed": true
+    },
+    {
+      "name": "No horizontal overflow at 320px",
+      "passed": true
+    },
+    {
+      "name": "Mobile menu and keyboard dismissal",
+      "passed": true
+    },
+    {
+      "name": "503 error UI clears stale results",
+      "passed": true
+    },
+    {
+      "name": "Recovery after transient API error uses real inference",
+      "passed": true
+    },
+    {
+      "name": "Clear resets all demonstration state",
+      "passed": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "passed": true
+    }
+  ],
+  "identity": {
+    "status": "ready",
+    "classifier": "CatBoostClassifier",
+    "trees": 146,
+    "model_version": "2.0.0-research.1",
+    "model_sha256": "00a0daf62b93c8d8c62fbe078750aa0d2f4f16af3bea54f2317739599eea04db",
+    "classification_threshold": 0.525
+  },
+  "errors": []
+}

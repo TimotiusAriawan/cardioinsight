@@ -2,7 +2,7 @@
 
 A personal, noncommercial machine learning learning demo: Next.js frontend and Python FastAPI backend, using the actual frozen CatBoost classifier. Synthetic demonstration inputs only. This is not a medical device, a diagnosis, or a prediction of future heart attacks.
 
-**Release status: local integration verified; deployment in progress under revised user authorization.** After the initial model-upload rejection, the owner explicitly withdrew the original licence-verification prerequisite and instructed deployment on 2026-12-02. The exact frozen model is prepared for renewed approval review and deployment; no dataset rows are included. This user authorization does not establish publisher permission: the dataset licence remains unverified. Actual production status is recorded in [docs/DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md).
+**Live: [cardioinsights.vercel.app](https://cardioinsights.vercel.app).** The public Next.js frontend and Python API run together on Vercel Hobby, using the unchanged CatBoost model. On 2026-12-02, all 17 public API checks and 17 production browser checks passed without Vercel login. This private repository includes the exact frozen model and no dataset rows. After the initial model-upload rejection, the owner explicitly withdrew the original licence-verification prerequisite and instructed deployment; renewed action review approved the upload. This user authorization does not establish publisher permission: the dataset licence remains unverified. Detailed results and limitations are in [docs/DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md).
 
 ## Model and measured performance
 
@@ -69,9 +69,9 @@ For online verification, set `TEST_BASE_URL` to the production URL before runnin
 
 [vercel.json](vercel.json) uses Vercel Services to deploy `frontend/` (Next.js) and `backend/` (FastAPI) in one project. Use the personal **Hobby** workspace only. Do not buy resources or enable paid add-ons. Services is a beta feature; upstream behavior can change.
 
-The Python environment is fixed to 3.12 and the saved model's scientific dependency versions. The package contains inference-related modules and the unchanged 25 KB model. CatBoost's transitive dependencies are substantial; the actual Vercel build and runtime must be checked before claiming compatibility. Do not replace inference with mocked output if a platform limit is encountered.
+The Python environment is fixed to 3.12 and the saved model's scientific dependency versions. The package contains inference-related modules and the unchanged 25 KB model. To stay below the standard 500 MB function limit, uv omits unused CatBoost plotting dependencies and `backend/build_runtime.py` removes scientific packages' test suites only from Vercel's generated environment. The hook refuses developer/original environments and checks real Linux model parity afterward. Runtime modules/native binaries, licences and fitted weights remain unchanged. Do not replace inference with mocked output if a platform limit is encountered.
 
-The Vercel Hobby project is `timotius3/cardioinsight`. The repository can be connected using `vercel git connect https://github.com/TimotiusAriawan/cardioinsight --project cardioinsight --scope timotius3`. If Vercel requests GitHub application access, the account owner must approve it. Once connected, commits pushed to `main` create production deployments. Verify the actual connection/deployment status in the status document. For future changes:
+The Vercel Hobby project is `timotius3/cardioinsight`. Its GitHub App connection to this private repository is configured, with `main` as the production branch. Pushes to `main` trigger automatic production deployments. The approved free hostname is `cardioinsights.vercel.app`; Vercel login protection is disabled for this demo. Verify actual deployment status in the status document. For future changes:
 
 1. Change application code, run API tests, production build and browser checks.
 2. Commit and push to `main` in the private GitHub repository.
@@ -82,7 +82,7 @@ For a manual deployment from the repository root, use `vercel deploy --prod --sc
 
 ## Data, rights and responsible scope
 
-Source: [Cardiovascular Disease dataset, Svetlana Ulianova](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset), version 1. Official API metadata checked on 2026-12-02 still reports **Unknown** for the licence. Derived-model redistribution/hosting rights have not been independently verified; this is not a finding that deployment is legally prohibited. The initial automatic approval rejection referenced the owner's original rights-verification prerequisite. The owner subsequently explicitly withdrew that prerequisite and instructed deployment as a personal learning demo. Renewed action review is required before upload. No publisher permission, open-data licence or clinical-use rights are asserted.
+Source: [Cardiovascular Disease dataset, Svetlana Ulianova](https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset), version 1. Official API metadata checked on 2026-12-02 still reports **Unknown** for the licence. Derived-model redistribution/hosting rights have not been independently verified; this is not a finding that deployment is legally prohibited. The initial automatic approval rejection referenced the owner's original rights-verification prerequisite. The owner subsequently explicitly withdrew that prerequisite and instructed deployment as a personal learning demo; renewed action review approved the unchanged-model upload. No publisher permission, open-data licence or clinical-use rights are asserted.
 
 Raw datasets, source/test rows, real patient records, research caches, notebooks, credentials, virtual environments and legacy model bundles are excluded. The examples are explicitly synthetic, authored for testing; they were not copied from source records. No source data is downloaded at runtime or build time.
 
