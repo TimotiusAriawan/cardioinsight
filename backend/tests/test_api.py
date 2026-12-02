@@ -1,6 +1,8 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 from fastapi.testclient import TestClient
@@ -86,4 +88,26 @@ def test_health_docs_methods_and_not_found():
     assert client.get("/api/openapi.json").status_code == 200
     assert client.get("/api/predict").status_code == 405
     assert client.get("/api/missing").status_code == 404
+
+
+def test_real_model_runs_without_plotting_libraries():
+    code = '''
+import importlib.abc, json, sys
+from pathlib import Path
+class NoPlotting(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in {'plotly', 'matplotlib', 'graphviz'}:
+            raise ModuleNotFoundError('Plotting libraries intentionally absent')
+sys.meta_path.insert(0, NoPlotting())
+from ml_v2.inference import load_model, predict_patient
+model = load_model()
+cases = json.loads(Path('../docs/synthetic-reference.json').read_text())['cases']
+for case in cases:
+    result = predict_patient(case['input'], model=model)
+    assert abs(result['cvd_probability'] - case['expected']['cvd_probability']) <= 1e-12
+    assert result['cvd_present'] == case['expected']['cvd_present']
+print('Actual frozen CatBoost inference works without plotting libraries')
+'''
+    result = subprocess.run([sys.executable, "-c", code], cwd=ROOT / "backend", capture_output=True, text=True, timeout=45)
+    assert result.returncode == 0, result.stderr
 

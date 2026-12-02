@@ -8,3 +8,11 @@ dependencies = [
   "pandas==3.0.3", "scipy==1.17.1", "joblib==1.6.0", "threadpoolctl==3.7.0"
 ]
 
+# Prediction does not use CatBoost's graph/notebook visualization packages.
+# Keep the original CatBoost wheel and fitted model unchanged; omit plotting
+# dependencies from this uv-managed serverless environment only.
+[[tool.uv.dependency-metadata]]
+name = "catboost"
+version = "1.2.10"
+requires-dist = ["numpy<3.0,>=1.16.0", "pandas<4.0,>=0.24", "scipy", "six"]
+
