@@ -20,26 +20,26 @@ motionSwitch.addEventListener("click", () => {
 motionPreference.addEventListener("change", updateMotion);
 updateMotion();
 
-const sourceCodes = [["1", "Kode sumber 1"], ["2", "Kode sumber 2"]];
-const labLevels = [["1", "1 — Normal"], ["2", "2 — Di atas normal"], ["3", "3 — Jauh di atas normal"]];
-const binaryCodes = [["0", "Kode sumber 0"], ["1", "Kode sumber 1"]];
+const genderOptions = [["2", "Cowok"], ["1", "Cewek"]];
+const labLevels = [["1", "Normal"], ["2", "Di atas normal"], ["3", "Jauh di atas normal"]];
+const yesNo = [["1", "Ya"], ["0", "Tidak"]];
 const steps = [
   { title: "Pengukuran profil", fields: [
     { name: "ageYears", label: "Usia", unit: "tahun", min: 18, max: 100 },
-    { name: "gender", label: "Kode gender sumber", options: sourceCodes },
+    { name: "gender", label: "Jenis kelamin profil", options: genderOptions },
     { name: "height", label: "Tinggi badan", unit: "cm", min: 100, max: 250 },
     { name: "weight", label: "Berat badan", unit: "kg", min: 30, max: 300 }
   ] },
   { title: "Tekanan darah dan kategori lab", fields: [
     { name: "ap_hi", label: "Tekanan sistolik", unit: "mmHg", min: 50, max: 300 },
     { name: "ap_lo", label: "Tekanan diastolik", unit: "mmHg", min: 30, max: 200 },
-    { name: "cholesterol", label: "Kolesterol", options: labLevels },
-    { name: "gluc", label: "Glukosa", options: labLevels }
+    { name: "cholesterol", label: "Bagaimana kadar kolesterol?", options: labLevels },
+    { name: "gluc", label: "Bagaimana kadar gula darah?", options: labLevels }
   ] },
   { title: "Kebiasaan dalam contoh", fields: [
-    { name: "smoke", label: "Kode merokok", options: binaryCodes },
-    { name: "alco", label: "Kode konsumsi alkohol", options: binaryCodes },
-    { name: "active", label: "Kode aktivitas fisik", options: binaryCodes }
+    { name: "smoke", label: "Apakah orang ini merokok?", options: yesNo },
+    { name: "alco", label: "Apakah orang ini minum alkohol?", options: yesNo },
+    { name: "active", label: "Apakah orang ini aktif secara fisik?", options: yesNo }
   ] }
 ];
 

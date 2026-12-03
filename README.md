@@ -15,7 +15,7 @@ The public Next.js frontend and Python API run together on Vercel Hobby. This pr
 - Original 11 predictors become 19 columns inside the saved preprocessing pipeline. The UI converts years to days exactly once.
 - No retraining, model conversion, parameter changes, dataset loading or fabricated predictions occurs in this app.
 
-These are internal source-cohort results. No external/prospective clinical validation exists. Gender code sex names and lifestyle definitions are unverified; the UI preserves the source codes.
+These results come from the source cohort. The form maps Cewek to 1, Cowok to 2, Ya to 1 and Tidak to 0 for the three lifestyle fields, following Table I in the study cited below. The source values still go to the frozen model. The dataset does not specify the lifestyle questions' time windows or thresholds. [Setiawan et al., Table I](https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/10826/3163#page=4)
 
 ## Local development
 

@@ -36,6 +36,10 @@ try {
   pass("Required fields and same-page navigation");
   await page.getByRole("button", { name: "Muat profil contoh", exact: true }).click();
   await expect(page.locator("#ageYears")).toHaveValue("50");
+  const gender = page.getByLabel("Jenis kelamin profil");
+  await gender.selectOption({ label: "Cowok" });
+  await expect(gender).toHaveValue("2");
+  await gender.selectOption({ label: "Cewek" });
   await nextStep.click();
   await expect(page.locator("#step-title-1")).toBeFocused();
   await page.locator("#ap_hi").fill("80");
@@ -44,6 +48,13 @@ try {
   await page.locator("#ap_hi").fill("130");
   pass("Pressure-order validation");
   await nextStep.click();
+  for (const question of ["Apakah orang ini merokok?", "Apakah orang ini minum alkohol?"]) {
+    const field = page.getByLabel(question);
+    await field.selectOption({ label: "Ya" });
+    await expect(field).toHaveValue("1");
+    await field.selectOption({ label: "Tidak" });
+  }
+  await page.getByLabel("Apakah orang ini aktif secara fisik?").selectOption({ label: "Ya" });
   await nextStep.click();
   await expect(page.locator("#form-error")).toContainText("fiktif");
   await page.locator("#demo-consent").check();
