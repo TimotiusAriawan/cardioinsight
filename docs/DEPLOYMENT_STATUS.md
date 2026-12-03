@@ -1,6 +1,6 @@
 ﻿# Deployment status
 
-Verified on 2026-12-02, Asia/Jakarta. **Production is live and publicly accessible.**
+Verified on 2026-12-02, Asia/Jakarta. This record captures the first Vercel production release and its test evidence. See the [current frontend and instructions](../README.md) for the active application.
 
 | Item | Verified state |
 | --- | --- |

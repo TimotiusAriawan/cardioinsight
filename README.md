@@ -1,8 +1,10 @@
 # CardioInsight V2
 
-A personal, noncommercial machine learning learning demo: Next.js frontend and Python FastAPI backend, using the actual frozen CatBoost classifier. Synthetic demonstration inputs only. This is not a medical device, a diagnosis, or a prediction of future heart attacks.
+A personal machine learning demo with the Indonesian PIP interface, a three-step synthetic assessment, and a Python FastAPI backend running the frozen CatBoost classifier.
 
-**Live: [cardioinsights.vercel.app](https://cardioinsights.vercel.app).** The public Next.js frontend and Python API run together on Vercel Hobby, using the unchanged CatBoost model. On 2026-12-02, all 17 public API checks and 17 production browser checks passed without Vercel login. This private repository includes the exact frozen model and no dataset rows. After the initial model-upload rejection, the owner explicitly withdrew the original licence-verification prerequisite and instructed deployment; renewed action review approved the upload. This user authorization does not establish publisher permission: the dataset licence remains unverified. Detailed results and limitations are in [docs/DEPLOYMENT_STATUS.md](docs/DEPLOYMENT_STATUS.md).
+To try it, choose **Muat profil contoh**, advance through the three steps, check the synthetic-profile confirmation, and select **Lihat prediksi CatBoost**. The result gives the probability and classification for the dataset's recorded CVD label.
+
+The public Next.js frontend and Python API run together on Vercel Hobby. This private repository includes the frozen model. Dataset licensing remains unverified, as recorded in the [initial deployment report](docs/DEPLOYMENT_STATUS.md). Open the [live CardioInsight demo](https://cardioinsights.vercel.app).
 
 ## Model and measured performance
 
@@ -61,7 +63,7 @@ npm run build
 npm run test:browser
 ```
 
-The API test suite compares results against outputs computed with the original frozen research implementation on two synthetic profiles, with tolerance `1e-12`. Browser tests verify real API inference, age conversion, responsive layouts at 320/390/768/1440 px, validation, mobile keyboard navigation and error recovery. Successful predictions always use the actual model. An injected 503 is used only to test the failure UI.
+The API test suite compares results against outputs computed with the original frozen research implementation on two synthetic profiles, with tolerance `1e-12`. Browser tests verify the three-step assessment, synthetic consent, real API inference, age conversion, responsive layouts at 320/390/768/1440 px, the PIP viewer, and error recovery. The failure check injects an HTTP 503 before retrying against the real API.
 
 For online verification, set `TEST_BASE_URL` to the production URL before running the browser script. It opens a fresh browser context without Vercel cookies or bypass headers. Test timings do not guarantee a newly evicted production instance's cold-start latency.
 

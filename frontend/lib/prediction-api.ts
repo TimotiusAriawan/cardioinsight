@@ -8,15 +8,15 @@ export async function generatePrediction(patient: ReturnType<typeof toPatientReq
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(patient), signal: controller.signal, cache: "no-store",
     });
-    if (response.status === 422) throw new Error("Check the input values and pressure ordering, then try again.");
-    if (response.status === 429) throw new Error("The demo is busy. Please wait a moment and retry.");
-    if (!response.ok) throw new Error("The research model is temporarily unavailable. Please retry shortly.");
+    if (response.status === 422) throw new Error("Periksa nilai profil dan urutan tekanan darah, lalu coba lagi.");
+    if (response.status === 429) throw new Error("Demo sedang sibuk. Tunggu sebentar lalu coba lagi.");
+    if (!response.ok) throw new Error("Model sementara tidak tersedia. Coba lagi sebentar lagi.");
     const result = predictionSchema.safeParse(await response.json());
-    if (!result.success) throw new Error("The API returned an incompatible prediction response.");
+    if (!result.success) throw new Error("Respons prediksi tidak dapat dibaca. Coba lagi.");
     return result.data;
   } catch (error) {
-    if (controller.signal.aborted) throw new Error("The model took too long to respond. A cold start can take longer; please retry shortly.");
-    if (error instanceof TypeError) throw new Error("Could not reach the prediction API. Check your connection and try again.");
+    if (controller.signal.aborted) throw new Error("Waktu tunggu prediksi habis. Coba lagi sebentar lagi.");
+    if (error instanceof TypeError) throw new Error("API prediksi tidak dapat dijangkau. Periksa koneksi lalu coba lagi.");
     throw error;
   } finally { clearTimeout(timeout); }
 }

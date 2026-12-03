@@ -14,6 +14,10 @@ const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 const checks = [];
+const nextStep = page.locator("#next-step");
+const probabilityFormat = new Intl.NumberFormat("id-ID", {
+  style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2,
+});
 await mkdir("outputs", { recursive: true });
 function pass(name, detail) { checks.push({ name, passed: true, ...(detail ? { detail } : {}) }); console.log(`PASS: ${name}`); }
 
@@ -21,31 +25,39 @@ try {
   // Fresh context has no Vercel cookies and no protection bypass headers.
   const response = await page.goto(baseURL);
   expect(response.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Research Model.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kenali jantung lebih dekat.");
   pass("Unauthenticated website access");
-  await page.getByRole("button", { name: "Try the learning demo", exact: true }).click();
-  await expect(page.locator("#predict-heading")).toBeFocused();
-  await expect(page.locator("[data-field]")).toHaveCount(11);
-  await page.getByRole("button", { name: "Generate CVD prediction", exact: true }).click();
-  await expect(page.locator("#ageYears-error")).toBeVisible();
+  await page.getByRole("link", { name: "Mulai assessment", exact: true }).click();
+  await expect(page).toHaveURL(/#predict$/);
+  await expect(page.locator(".field-grid :is(input, select)")).toHaveCount(11);
+  await nextStep.click();
+  await expect(page.locator("#form-error")).toBeVisible();
+  await expect(page.locator("#ageYears")).toBeFocused();
   pass("Required fields and same-page navigation");
-  await page.getByRole("button", { name: "Load synthetic example", exact: true }).click();
-  await expect(page.locator(".completion-count")).toContainText("11 / 11");
+  await page.getByRole("button", { name: "Muat profil contoh", exact: true }).click();
+  await expect(page.locator("#ageYears")).toHaveValue("50");
+  await nextStep.click();
+  await expect(page.locator("#step-title-1")).toBeFocused();
   await page.locator("#ap_hi").fill("80");
-  await page.getByRole("button", { name: "Generate CVD prediction", exact: true }).click();
-  await expect(page.locator("#ap_hi-error")).toContainText("exceed");
+  await nextStep.click();
+  await expect(page.locator("#form-error")).toContainText("lebih besar");
   await page.locator("#ap_hi").fill("130");
   pass("Pressure-order validation");
+  await nextStep.click();
+  await nextStep.click();
+  await expect(page.locator("#form-error")).toContainText("fiktif");
+  await page.locator("#demo-consent").check();
+  pass("Synthetic consent required before prediction");
   const submitted = page.waitForRequest((request) => request.url().endsWith("/api/predict") && request.method() === "POST");
   const firstStart = performance.now();
-  await page.getByRole("button", { name: "Generate CVD prediction", exact: true }).click();
+  await nextStep.click();
   const request = await submitted;
   expect(request.postDataJSON()).toEqual(reference.cases[0].input);
   await expect(page.locator("#results")).toBeVisible({ timeout: 70000 });
   const firstPredictionMs = performance.now() - firstStart;
-  await expect(page.getByTestId("probability")).toHaveText(`${(reference.cases[0].expected.cvd_probability * 100).toFixed(2)}%`);
-  await expect(page.getByTestId("class")).toHaveText(`Class ${reference.cases[0].expected.cvd_present}`);
-  await expect(page.locator("#results-heading")).toBeFocused();
+  await expect(page.getByTestId("probability")).toHaveText(probabilityFormat.format(reference.cases[0].expected.cvd_probability));
+  await expect(page.getByTestId("class")).toContainText(`Kelas ${reference.cases[0].expected.cvd_present}`);
+  await expect(page.locator("#results-title")).toBeFocused();
   pass("Actual CatBoost result and years-to-days request conversion", { firstBrowserPredictionMs: firstPredictionMs });
 
   const ready = await context.request.get(`${baseURL}/api/ready`);
@@ -75,27 +87,35 @@ try {
     pass(`No horizontal overflow at ${width}px`);
   }
   await page.screenshot({ path: "outputs/mobile-results.png", fullPage: true });
-  await page.getByRole("button", { name: "Open navigation", exact: true }).click();
-  await expect(page.getByRole("navigation")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#menu-toggle")).toBeFocused();
-  pass("Mobile menu and keyboard dismissal");
+  await page.getByRole("link", { name: "Meet PIP", exact: true }).click();
+  await expect(page).toHaveURL(/#meet$/);
+  await expect(page.locator("#pip-vinyl")).toBeVisible();
+  await expect.poll(() => page.locator("#pip-vinyl").evaluate(canvas =>
+    canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data.some(value => value !== 0)
+  )).toBe(true);
+  await page.locator("#toy-angle").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#toy-angle")).toHaveValue("45");
+  pass("Mobile navigation and PIP turntable");
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.getByRole("button", { name: "Edit synthetic inputs", exact: true }).click();
+  await page.getByRole("button", { name: "Ubah profil", exact: true }).click();
+  await nextStep.click();
+  await nextStep.click();
   // Inject only transport errors. Successful predictions above always hit the real API.
   await page.route("**/api/predict", (route) => route.fulfill({ status: 503, contentType: "application/json", body: '{"detail":"unavailable"}' }));
-  await page.getByRole("button", { name: "Generate CVD prediction", exact: true }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "Prediction unavailable" })).toBeVisible();
-  expect(await page.locator("#results").count()).toBe(0);
+  await nextStep.click();
+  await expect(page.getByRole("alert").filter({ hasText: "Model sementara tidak tersedia" })).toBeVisible();
+  await expect(page.locator("#results")).toBeHidden();
   pass("503 error UI clears stale results");
   await page.unroute("**/api/predict");
-  await page.getByRole("button", { name: "Generate CVD prediction", exact: true }).click();
+  await nextStep.click();
   await expect(page.locator("#results")).toBeVisible({ timeout: 70000 });
   pass("Recovery after transient API error uses real inference");
-  await page.getByRole("button", { name: "Clear demonstration", exact: true }).click();
+  await page.getByRole("button", { name: "Mulai ulang", exact: true }).click();
   await expect(page.locator("#ageYears")).toHaveValue("");
   await expect(page.locator("#gender")).toHaveValue("");
-  await expect(page.locator("#results")).toHaveCount(0);
+  await expect(page.locator("#results")).toBeHidden();
+  await expect(page.locator("#demo-consent")).not.toBeChecked();
   pass("Clear resets all demonstration state");
   expect(errors).toEqual([]);
   pass("No browser runtime errors");
