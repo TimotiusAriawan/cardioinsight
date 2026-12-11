@@ -1,4 +1,4 @@
-# CardioInsight V2
+# CardioInsight
 
 A personal machine learning demo with the Indonesian PIP interface, a three-step synthetic assessment, and a Python FastAPI backend running the frozen CatBoost classifier.
 
