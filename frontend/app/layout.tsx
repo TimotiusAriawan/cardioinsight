@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CardioInsight — Kenali jantung lebih dekat",
-  description: "Jelajahi profil kardiovaskular sintetis bersama PIP dan model CatBoost di CardioInsight.",
+  description: "Kenali profil kesehatan jantung dan pahami hasil analisis bersama CardioInsight.",
   robots: { index: false, follow: false },
 };
 

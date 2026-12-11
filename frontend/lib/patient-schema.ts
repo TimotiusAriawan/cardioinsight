@@ -11,7 +11,6 @@ export const patientFormSchema = z.object({
   cholesterol: code(["1", "2", "3"]),
   gluc: code(["1", "2", "3"]),
   smoke: code(["0", "1"]), alco: code(["0", "1"]), active: code(["0", "1"]),
-  demoConsent: z.boolean().refine((value) => value, "Confirm that these are synthetic demonstration inputs."),
 }).refine((value) => value.ap_hi > value.ap_lo, {
   message: "Systolic pressure must exceed diastolic pressure.", path: ["ap_hi"],
 });
@@ -39,6 +38,6 @@ export type Prediction = z.infer<typeof predictionSchema>;
 export const demoValues: PatientFormValues = {
   ageYears: 50, gender: "1", height: 170, weight: 75,
   ap_hi: 130, ap_lo: 85, cholesterol: "1", gluc: "1",
-  smoke: "0", alco: "0", active: "1", demoConsent: true,
+  smoke: "0", alco: "0", active: "1",
 };
 

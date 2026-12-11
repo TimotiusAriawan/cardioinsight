@@ -29,10 +29,10 @@ try {
   pass("Unauthenticated website access");
   await page.getByRole("link", { name: "Mulai assessment", exact: true }).click();
   await expect(page).toHaveURL(/#predict$/);
-  await expect(page.locator(".field-grid :is(input, select)")).toHaveCount(11);
+  await expect(page.locator(".field-grid :is(input, select)")).toHaveCount(12);
   await nextStep.click();
   await expect(page.locator("#form-error")).toBeVisible();
-  await expect(page.locator("#ageYears")).toBeFocused();
+  await expect(page.locator("#profile-name")).toBeFocused();
   pass("Required fields and same-page navigation");
   await page.getByRole("button", { name: "Muat profil contoh", exact: true }).click();
   await expect(page.locator("#ageYears")).toHaveValue("50");
@@ -55,10 +55,6 @@ try {
     await field.selectOption({ label: "Tidak" });
   }
   await page.getByLabel("Apakah orang ini aktif secara fisik?").selectOption({ label: "Ya" });
-  await nextStep.click();
-  await expect(page.locator("#form-error")).toContainText("fiktif");
-  await page.locator("#demo-consent").check();
-  pass("Synthetic consent required before prediction");
   const submitted = page.waitForRequest((request) => request.url().endsWith("/api/predict") && request.method() === "POST");
   const firstStart = performance.now();
   await nextStep.click();
@@ -68,6 +64,7 @@ try {
   const firstPredictionMs = performance.now() - firstStart;
   await expect(page.getByTestId("probability")).toHaveText(probabilityFormat.format(reference.cases[0].expected.cvd_probability));
   await expect(page.getByTestId("class")).toContainText(`Kelas ${reference.cases[0].expected.cvd_present}`);
+  await expect(page.locator("#results-title")).toHaveText("Hasil untuk Ari");
   await expect(page.locator("#results-title")).toBeFocused();
   pass("Actual CatBoost result and years-to-days request conversion", { firstBrowserPredictionMs: firstPredictionMs });
 
@@ -126,7 +123,7 @@ try {
   await expect(page.locator("#ageYears")).toHaveValue("");
   await expect(page.locator("#gender")).toHaveValue("");
   await expect(page.locator("#results")).toBeHidden();
-  await expect(page.locator("#demo-consent")).not.toBeChecked();
+  await expect(page.locator("#profile-name")).toHaveValue("");
   pass("Clear resets all demonstration state");
   expect(errors).toEqual([]);
   pass("No browser runtime errors");

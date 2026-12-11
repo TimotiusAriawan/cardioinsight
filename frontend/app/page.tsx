@@ -11,7 +11,7 @@ export default function Home() {
           <nav aria-label="Navigasi utama">
             <a href="#home">Beranda</a><a href="#predict">Assessment</a><a href="#about">Tentang AI</a><a href="#meet">Meet PIP</a>
           </nav>
-          <a className="button button-small header-cta" href="#predict">Coba demo</a>
+          <a className="button button-small header-cta" href="#predict">Mulai cek</a>
         </div>
       </header>
       <main>
@@ -24,7 +24,6 @@ export default function Home() {
               <a className="button button-primary" href="#predict">Mulai assessment</a>
               <a className="text-link" href="#meet">Kenalan dengan PIP</a>
             </div>
-            <p className="hero-note">Profil sintetis untuk pembelajaran.</p>
           </div>
           <figure className="hero-art">
             <div className="hero-disc" aria-hidden="true"></div>
@@ -39,21 +38,21 @@ export default function Home() {
 
         <div className="ticker" aria-hidden="true">
           <div className="ticker-track">
-            <span>♥ &nbsp; 11 INPUT SINTETIS &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
-            <span>♥ &nbsp; 11 INPUT SINTETIS &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
+            <span>♥ &nbsp; 12 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
+            <span>♥ &nbsp; 12 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
           </div>
         </div>
 
         <section className="shell section assessment" id="predict" aria-labelledby="predict-title">
           <div className="section-intro">
-            <div><p className="kicker">Assessment</p><h2 id="predict-title">Coba profil sintetis<span className="coral">.</span></h2></div>
-            <p>Gunakan nilai rekaan untuk menjelajahi 11 input. Kamu bisa memuat contoh dan mengubah nilainya sebelum melihat hasil. Jangan masukkan data pasien.</p>
+            <div><p className="kicker">Assessment</p><h2 id="predict-title">Kenali profil kesehatan<span className="coral">.</span></h2></div>
+            <p>Isi nama panggilan, pengukuran, dan kebiasaan untuk melihat hasil model. Nama panggilan hanya ditampilkan di halaman ini.</p>
           </div>
           <div className="assessment-grid">
             <aside className="profile-aside reveal">
               <span className="profile-icon" aria-hidden="true"><span className="pulse-mark"></span></span>
               <h3>Satu profil, tiga langkah.</h3>
-              <p>Isi data profil, masukkan indikator, lalu tinjau kebiasaan dalam contoh.</p>
+              <p>Isi profil, masukkan hasil pengukuran, lalu jawab pertanyaan tentang kebiasaan.</p>
               <button className="button button-small button-light" type="button" id="load-example" disabled>Muat profil contoh</button>
               <p id="example-status" className="example-status" role="status"></p>
             </aside>
@@ -79,17 +78,19 @@ export default function Home() {
                   <div className="lab-device device-right"><i></i><b></b><b></b></div>
                 </div>
                 <h3 id="lab-title" tabIndex={-1}>PIP&apos;s AI Lab</h3>
-                <p role="status">Menunggu prediksi dari model CatBoost?</p>
+                <p role="status">Sedang menganalisis profil?</p>
                 <progress className="lab-progress" id="lab-progress" aria-label="Menunggu hasil model"></progress>
               </section>
               <section id="results" className="results" hidden aria-labelledby="results-title">
-                <p className="kicker">Hasil CatBoost</p>
-                <h3 id="results-title" tabIndex={-1}>Prediksi profil sintetis</h3>
-                <p className="results-copy">Model memperkirakan label penyakit kardiovaskular (CVD) yang tercatat dalam dataset sumber. Hasil ini untuk pembelajaran dengan profil sintetis.</p>
-                <div className="model-results">
-                  <div className="model-card"><p>Probabilitas label CVD</p><strong data-testid="probability"></strong></div>
-                  <div className="model-card"><p>Klasifikasi model</p><strong data-testid="class"></strong><p>Ambang klasifikasi <span id="classification-threshold"></span></p></div>
+                <p className="kicker">Ringkasan kesehatan jantung</p>
+                <h3 id="results-title" tabIndex={-1}>Hasil prediksi</h3>
+                <div className="score-card">
+                  <p>Perkiraan model untuk penyakit jantung dan pembuluh darah</p>
+                  <strong data-testid="probability"></strong>
+                  <p data-testid="class"></p>
                 </div>
+                <p className="results-copy">Persentase ini adalah skor model berdasarkan pola data. Hasil ini tidak menentukan diagnosis atau peluang terkena penyakit di masa depan.</p>
+                <a className="text-link" href="#panduan-kelas">Pahami hasil dan langkah berikutnya</a>
                 <div className="form-actions result-actions">
                   <button className="button button-light" type="button" id="edit-profile">Ubah profil</button>
                   <button className="button button-small" type="button" id="reset-profile">Mulai ulang</button>
@@ -99,18 +100,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="shell section health-guide" id="panduan" aria-labelledby="guide-title">
+          <p className="kicker">Panduan kesehatan</p>
+          <h2 id="guide-title">Ingin tahu lebih lanjut?</h2>
+          <div className="health-grid">
+            <article><h3>Apa itu CVD?</h3><p>CVD adalah kelompok penyakit jantung dan pembuluh darah, termasuk penyakit jantung koroner dan stroke.</p><a className="text-link" href="https://www.who.int/health-topics/cardiovascular-diseases">Baca panduan WHO</a></article>
+            <article><h3>Cara membaca tekanan darah</h3><p>Misalnya 120/80 mmHg. Angka atas (sistolik) mengukur tekanan saat jantung berdetak. Angka bawah (diastolik) mengukur tekanan di antara detak. mmHg adalah satuan tekanan.</p><a className="text-link" href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/diagnosis">Penjelasan dari NIH</a></article>
+            <article><h3>Kolesterol dan gula darah</h3><p>Kolesterol adalah zat berlemak dalam darah. Glukosa adalah gula dalam darah. Untuk memilih kategori, ikuti keterangan pada hasil pemeriksaan.</p></article>
+            <article id="panduan-kelas"><h3>Arti kelas 0 dan 1</h3><p><strong>Kelas 0:</strong> Skor di bawah ambang model. Pemeriksaan rutin tetap berguna.</p><p><strong>Kelas 1:</strong> Skor mencapai ambang model. Jika memakai hasil pengukuran sendiri, diskusikan dengan tenaga kesehatan.</p><p>Model hanya punya dua kelas. Angkanya bukan tingkat keparahan. Aktivitas fisik yang sesuai, pola makan seimbang, dan menghindari rokok membantu menjaga kesehatan jantung.</p></article>
+          </div>
+        </section>
+
         <section className="about-band" id="about" aria-labelledby="about-title">
           <div className="shell section">
             <div className="section-intro">
               <div><p className="kicker">Tentang AI</p><h2 id="about-title">Dari data ke penjelasan<span className="coral">.</span></h2></div>
-              <p>CardioInsight V2 mendokumentasikan eksperimen klasifikasi CatBoost sebagai proyek belajar. Coba model CatBoost yang digunakan dalam eksperimen dengan profil fiktif.</p>
+              <p>CardioInsight menganalisis 11 indikator profil dengan model CatBoost untuk mengenali pola yang berkaitan dengan penyakit kardiovaskular.</p>
             </div>
             <div className="bento">
               <article className="tile tile-wide reveal">
                 <div><h3>Input ke model</h3><p>Profil, indikator, dan kebiasaan merupakan tiga kelompok informasi yang digunakan dalam eksperimen.</p></div>
                 <div className="mini-monitor" aria-hidden="true"><span className="pulse-mark"></span><i></i><i></i><i></i></div>
               </article>
-              <article className="tile tile-gold reveal"><strong className="metric"><span className="metric-value" data-value="11">11</span></strong><h3>Input sumber</h3><p>Nilai yang disusun menjadi satu profil sintetis.</p></article>
+              <article className="tile tile-gold reveal"><strong className="metric"><span className="metric-value" data-value="11">11</span></strong><h3>Input sumber</h3><p>Indikator kesehatan yang dianalisis oleh model.</p></article>
               <article className="tile tile-coral reveal"><strong className="metric"><span className="metric-value" data-value="14001">14.001</span></strong><h3>Catatan uji</h3><p>Data yang dipisahkan untuk evaluasi studi.</p></article>
               <article className="tile tile-teal reveal"><strong className="metric"><span className="metric-value" data-value="72.54">72,54</span>%</strong><h3>Akurasi uji studi</h3><p>Angka yang dilaporkan pada data sumber terpisah.</p></article>
               <article className="tile tile-paper reveal"><h3>Baca konteks</h3><p>Evaluasi memakai data dari sumber yang sama dengan pelatihan. Model belum divalidasi untuk penggunaan klinis.</p><a className="text-link" href="https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset">Lihat dataset sumber</a></article>

@@ -106,8 +106,6 @@ progress { width: min(32%, 9rem); height: .75rem; accent-color: var(--deep-teal)
 .field [aria-invalid="true"] { border: 2px solid var(--deep-red); }
 .form-error { margin: 0 clamp(1rem, 3.5vw, 2rem); color: #962e24; font-weight: 650; }
 .form-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .75rem; padding: .35rem clamp(1rem, 3.5vw, 2rem) 1.65rem; }
-.consent { display: flex; gap: .55rem; margin-top: 1.05rem; }
-.consent input { width: 1.05rem; height: 1.05rem; flex: none; accent-color: var(--deep-teal); }
 
 .lab, .results { padding: clamp(1.1rem, 4vw, 2.5rem); }
 .lab { text-align: center; background: var(--cream); }
@@ -138,10 +136,14 @@ progress { width: min(32%, 9rem); height: .75rem; accent-color: var(--deep-teal)
 
 .results h3 { margin-top: .3rem; }
 .results-copy { margin: .7rem 0 1.1rem; color: var(--soft-ink); }
-.model-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem; }
-.model-card { padding: 1rem; border: 2px solid var(--ink); border-radius: .7rem; background: #fbe8b7; }
-.model-card + .model-card { background: #e0eee0; }
-.model-card strong { display: block; margin-block: .35rem; font: 850 clamp(1.2rem, 3vw, 2rem)/1.15 var(--title); }
+.results { text-align: center; }
+.results .kicker { justify-content: center; }
+.score-card { margin-block: 1.25rem; padding: clamp(1rem, 5vw, 2.6rem); border-radius: 1.25rem; background: var(--deep-teal); color: var(--paper); }
+.score-card strong { display: block; margin-block: .25rem; font: 900 clamp(2.8rem, 8vw, 5.8rem)/1.15 var(--title); }
+.health-guide h2 { margin-bottom: 1.5rem; }
+.health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+.health-grid article { border: 1px solid #d1b38e; border-radius: 1rem; background: #fff9ed; padding: 1.25rem; }
+.health-grid p { margin-top: .7rem; }
 .result-actions { padding: 1.25rem .2rem .2rem; }
 
 .about-band { border-block: 2px solid var(--ink); background: var(--cream); }

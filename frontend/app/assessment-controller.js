@@ -73,11 +73,11 @@ function renderField(field) {
 }
 
 formBody.innerHTML = steps.map((step, index) => {
-  const consent = index === steps.length - 1
-    ? '<label class="consent"><input required type="checkbox" id="demo-consent" name="consent"> Saya menggunakan profil fiktif.</label>'
+  const nameField = index === 0
+    ? '<label class="field" for="profile-name"><span>Nama panggilan</span><input id="profile-name" name="profileName" type="text" maxlength="60" pattern=".*\\S.*" required></label>'
     : "";
   return '<section class="form-step" aria-labelledby="step-title-' + index + '" hidden><h3 tabindex="-1" id="step-title-' +
-    index + '">' + step.title + '</h3><div class="field-grid">' + step.fields.map(renderField).join("") + "</div>" + consent + "</section>";
+    index + '">' + step.title + '</h3><div class="field-grid">' + nameField + step.fields.map(renderField).join("") + "</div>" + "</section>";
 }).join("");
 
 const panels = [...formBody.querySelectorAll(".form-step")];
@@ -96,7 +96,7 @@ function showStep(index, focus = true) {
   progress.value = index + 1;
   progressText.textContent = "Tahap " + (index + 1) + " dari " + steps.length;
   previous.hidden = index === 0;
-  next.textContent = index === steps.length - 1 ? "Lihat prediksi CatBoost" : "Lanjut";
+  next.textContent = index === steps.length - 1 ? "Lihat prediksi" : "Lanjut";
   clearError();
   if (focus) destination.querySelector("h3").focus();
 }
@@ -116,7 +116,7 @@ function showValidation(control, message) {
 function validateStep(index) {
   const control = [...panels[index].querySelectorAll("input, select")].find(input => !input.validity.valid);
   if (control) {
-    const message = control.type === "checkbox" ? "Konfirmasi bahwa profil yang digunakan fiktif."
+    const message = control.id === "profile-name" ? "Isi nama panggilan terlebih dahulu."
       : control.validity.valueMissing ? "Lengkapi setiap kolom pada tahap ini."
       : "Gunakan angka antara " + control.min + " dan " + control.max + ".";
     return [control, message];
@@ -129,18 +129,18 @@ function validateStep(index) {
   return null;
 }
 
-function renderResults(prediction) {
+function renderResults(prediction, name) {
+  document.querySelector("#results-title").textContent = `Hasil untuk ${name}`;
   results.querySelector('[data-testid="probability"]').textContent = probabilityFormat.format(prediction.cvd_probability);
   results.querySelector('[data-testid="class"]').textContent = prediction.cvd_present === 1 ? "Kelas 1 · label CVD ada" : "Kelas 0 · label CVD tidak ada";
-  document.querySelector("#classification-threshold").textContent = numberFormat.format(prediction.classification_threshold * 100) + "%";
   showAssessmentView(results);
 }
 
-async function runLab(patient) {
+async function runLab(patient, name) {
   exampleButton.disabled = true;
   showAssessmentView(lab);
   try {
-    renderResults(await generatePrediction(patient));
+    renderResults(await generatePrediction(patient), name);
   } catch (error) {
     showAssessmentView(form);
     showStep(steps.length - 1);
@@ -173,13 +173,13 @@ form.addEventListener("submit", event => {
     const control = form.elements[field.name];
     return [field.name, field.options ? control.value : control.valueAsNumber];
   }));
-  const validated = patientFormSchema.safeParse({ ...values, demoConsent: form.elements.consent.checked });
+  const validated = patientFormSchema.safeParse(values);
   if (!validated.success) {
     formError.textContent = "Periksa kembali nilai profil sebelum meminta prediksi.";
     formError.hidden = false;
     return;
   }
-  void runLab(toPatientRequest(validated.data));
+  void runLab(toPatientRequest(validated.data), form.elements.profileName.value.trim());
 });
 
 previous.addEventListener("click", () => showStep(activeStep - 1));
@@ -187,7 +187,7 @@ form.addEventListener("input", clearError);
 exampleButton.addEventListener("click", () => {
   if (!lab.hidden) return;
   allFields.forEach(field => { form.elements[field.name].value = String(demoValues[field.name]); });
-  form.elements.consent.checked = false;
+  form.elements.profileName.value = "Ari";
   showAssessmentView(form);
   showStep(0);
   exampleStatus.textContent = "Profil contoh dimuat.";
