@@ -38,15 +38,15 @@ export default function Home() {
 
         <div className="ticker" aria-hidden="true">
           <div className="ticker-track">
-            <span>♥ &nbsp; 12 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
-            <span>♥ &nbsp; 12 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
+            <span>♥ &nbsp; 11 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
+            <span>♥ &nbsp; 11 INPUT PROFIL &nbsp; ✦ &nbsp; EKSPLORASI MODEL &nbsp; ✦ &nbsp; KENALI FAKTOR &nbsp; ✦ &nbsp; BELAJAR BERSAMA PIP &nbsp; ✦ &nbsp;</span>
           </div>
         </div>
 
         <section className="shell section assessment" id="predict" aria-labelledby="predict-title">
           <div className="section-intro">
             <div><p className="kicker">Assessment</p><h2 id="predict-title">Kenali profil kesehatan<span className="coral">.</span></h2></div>
-            <p>Isi nama panggilan, pengukuran, dan kebiasaan untuk melihat hasil model. Nama panggilan hanya ditampilkan di halaman ini.</p>
+            <p>Isi hasil pengukuran dan kebiasaan untuk melihat skor serta saran sesuai jawabanmu.</p>
           </div>
           <div className="assessment-grid">
             <aside className="profile-aside reveal">
@@ -87,10 +87,11 @@ export default function Home() {
                 <div className="score-card">
                   <p>Perkiraan model untuk penyakit jantung dan pembuluh darah</p>
                   <strong data-testid="probability"></strong>
-                  <p data-testid="class"></p>
+                  <p id="score-context"></p>
                 </div>
-                <p className="results-copy">Persentase ini adalah skor model berdasarkan pola data. Hasil ini tidak menentukan diagnosis atau peluang terkena penyakit di masa depan.</p>
-                <a className="text-link" href="#panduan-kelas">Pahami hasil dan langkah berikutnya</a>
+                <div className="profile-tips"><h4>Saran untuk profilmu</h4><ul id="profile-tips" /></div>
+                <p className="results-copy">Skor model berbeda dari diagnosis atau perkiraan risiko di masa depan.</p>
+                <a className="text-link" href="#panduan">Pahami hasil dan langkah berikutnya</a>
                 <div className="form-actions result-actions">
                   <button className="button button-light" type="button" id="edit-profile">Ubah profil</button>
                   <button className="button button-small" type="button" id="reset-profile">Mulai ulang</button>
@@ -107,7 +108,7 @@ export default function Home() {
             <article><h3>Apa itu CVD?</h3><p>CVD adalah kelompok penyakit jantung dan pembuluh darah, termasuk penyakit jantung koroner dan stroke.</p><a className="text-link" href="https://www.who.int/health-topics/cardiovascular-diseases">Baca panduan WHO</a></article>
             <article><h3>Cara membaca tekanan darah</h3><p>Misalnya 120/80 mmHg. Angka atas (sistolik) mengukur tekanan saat jantung berdetak. Angka bawah (diastolik) mengukur tekanan di antara detak. mmHg adalah satuan tekanan.</p><a className="text-link" href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/diagnosis">Penjelasan dari NIH</a></article>
             <article><h3>Kolesterol dan gula darah</h3><p>Kolesterol adalah zat berlemak dalam darah. Glukosa adalah gula dalam darah. Untuk memilih kategori, ikuti keterangan pada hasil pemeriksaan.</p></article>
-            <article id="panduan-kelas"><h3>Arti kelas 0 dan 1</h3><p><strong>Kelas 0:</strong> Skor di bawah ambang model. Pemeriksaan rutin tetap berguna.</p><p><strong>Kelas 1:</strong> Skor mencapai ambang model. Jika memakai hasil pengukuran sendiri, diskusikan dengan tenaga kesehatan.</p><p>Model hanya punya dua kelas. Angkanya bukan tingkat keparahan. Aktivitas fisik yang sesuai, pola makan seimbang, dan menghindari rokok membantu menjaga kesehatan jantung.</p></article>
+            <article><h3>Kebiasaan yang bisa dijaga</h3><p>Aktivitas fisik yang sesuai kemampuan, pola makan seimbang, dan menghindari rokok membantu menjaga kesehatan jantung.</p></article>
           </div>
         </section>
 

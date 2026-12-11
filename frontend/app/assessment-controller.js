@@ -73,11 +73,8 @@ function renderField(field) {
 }
 
 formBody.innerHTML = steps.map((step, index) => {
-  const nameField = index === 0
-    ? '<label class="field" for="profile-name"><span>Nama panggilan</span><input id="profile-name" name="profileName" type="text" maxlength="60" pattern=".*\\S.*" required></label>'
-    : "";
   return '<section class="form-step" aria-labelledby="step-title-' + index + '" hidden><h3 tabindex="-1" id="step-title-' +
-    index + '">' + step.title + '</h3><div class="field-grid">' + nameField + step.fields.map(renderField).join("") + "</div>" + "</section>";
+    index + '">' + step.title + '</h3><div class="field-grid">' + step.fields.map(renderField).join("") + "</div>" + "</section>";
 }).join("");
 
 const panels = [...formBody.querySelectorAll(".form-step")];
@@ -116,8 +113,7 @@ function showValidation(control, message) {
 function validateStep(index) {
   const control = [...panels[index].querySelectorAll("input, select")].find(input => !input.validity.valid);
   if (control) {
-    const message = control.id === "profile-name" ? "Isi nama panggilan terlebih dahulu."
-      : control.validity.valueMissing ? "Lengkapi setiap kolom pada tahap ini."
+    const message = control.validity.valueMissing ? "Lengkapi setiap kolom pada tahap ini."
       : "Gunakan angka antara " + control.min + " dan " + control.max + ".";
     return [control, message];
   }
@@ -129,18 +125,33 @@ function validateStep(index) {
   return null;
 }
 
-function renderResults(prediction, name) {
-  document.querySelector("#results-title").textContent = `Hasil untuk ${name}`;
-  results.querySelector('[data-testid="probability"]').textContent = probabilityFormat.format(prediction.cvd_probability);
-  results.querySelector('[data-testid="class"]').textContent = prediction.cvd_present === 1 ? "Kelas 1 · label CVD ada" : "Kelas 0 · label CVD tidak ada";
+function renderResults(prediction, patient) {
+  const { cvd_probability: score, classification_threshold: threshold } = prediction;
+  const position = score >= threshold ? "mencapai atau melewati" : "di bawah";
+  document.querySelector("#score-context").textContent = `Skor ini ${position} ambang model (${numberFormat.format(threshold * 100)}%).`;
+  results.querySelector('[data-testid="probability"]').textContent = probabilityFormat.format(score);
+
+  const tips = [];
+  if (patient.smoke) tips.push("Kamu memilih merokok. Mulai rencanakan berhenti dan cari dukungan jika perlu.");
+  if (patient.cholesterol > 1 || patient.gluc > 1) {
+    tips.push("Kamu memilih hasil lab di atas normal. Bawa hasil pemeriksaan saat berkonsultasi dengan tenaga kesehatan.");
+  }
+  if (patient.alco) tips.push("Kamu memilih minum alkohol. Mengurangi konsumsi adalah salah satu langkah untuk menjaga kesehatan jantung.");
+  if (!patient.active) tips.push("Kamu memilih kurang aktif. Coba mulai dengan aktivitas ringan seperti berjalan kaki sesuai kemampuan.");
+  if (!tips.length) tips.push("Pertahankan kebiasaan aktif dan tidak merokok yang kamu pilih.");
+  document.querySelector("#profile-tips").replaceChildren(...tips.slice(0, 2).map(tip => {
+    const item = document.createElement("li");
+    item.textContent = tip;
+    return item;
+  }));
   showAssessmentView(results);
 }
 
-async function runLab(patient, name) {
+async function runLab(patient) {
   exampleButton.disabled = true;
   showAssessmentView(lab);
   try {
-    renderResults(await generatePrediction(patient), name);
+    renderResults(await generatePrediction(patient), patient);
   } catch (error) {
     showAssessmentView(form);
     showStep(steps.length - 1);
@@ -179,7 +190,7 @@ form.addEventListener("submit", event => {
     formError.hidden = false;
     return;
   }
-  void runLab(toPatientRequest(validated.data), form.elements.profileName.value.trim());
+  void runLab(toPatientRequest(validated.data));
 });
 
 previous.addEventListener("click", () => showStep(activeStep - 1));
@@ -187,7 +198,6 @@ form.addEventListener("input", clearError);
 exampleButton.addEventListener("click", () => {
   if (!lab.hidden) return;
   allFields.forEach(field => { form.elements[field.name].value = String(demoValues[field.name]); });
-  form.elements.profileName.value = "Ari";
   showAssessmentView(form);
   showStep(0);
   exampleStatus.textContent = "Profil contoh dimuat.";

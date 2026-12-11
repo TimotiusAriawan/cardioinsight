@@ -29,10 +29,10 @@ try {
   pass("Unauthenticated website access");
   await page.getByRole("link", { name: "Mulai assessment", exact: true }).click();
   await expect(page).toHaveURL(/#predict$/);
-  await expect(page.locator(".field-grid :is(input, select)")).toHaveCount(12);
+  await expect(page.locator(".field-grid :is(input, select)")).toHaveCount(11);
   await nextStep.click();
   await expect(page.locator("#form-error")).toBeVisible();
-  await expect(page.locator("#profile-name")).toBeFocused();
+  await expect(page.locator("#ageYears")).toBeFocused();
   pass("Required fields and same-page navigation");
   await page.getByRole("button", { name: "Muat profil contoh", exact: true }).click();
   await expect(page.locator("#ageYears")).toHaveValue("50");
@@ -63,9 +63,10 @@ try {
   await expect(page.locator("#results")).toBeVisible({ timeout: 70000 });
   const firstPredictionMs = performance.now() - firstStart;
   await expect(page.getByTestId("probability")).toHaveText(probabilityFormat.format(reference.cases[0].expected.cvd_probability));
-  await expect(page.getByTestId("class")).toContainText(`Kelas ${reference.cases[0].expected.cvd_present}`);
-  await expect(page.locator("#results-title")).toHaveText("Hasil untuk Ari");
   await expect(page.locator("#results-title")).toBeFocused();
+  await expect(page.locator("#profile-tips")).toContainText("Pertahankan");
+  await page.getByRole("link", { name: "Pahami hasil dan langkah berikutnya" }).click();
+  await expect(page).toHaveURL(/#panduan$/);
   pass("Actual CatBoost result and years-to-days request conversion", { firstBrowserPredictionMs: firstPredictionMs });
 
   const ready = await context.request.get(`${baseURL}/api/ready`);
@@ -116,14 +117,15 @@ try {
   await expect(page.locator("#results")).toBeHidden();
   pass("503 error UI clears stale results");
   await page.unroute("**/api/predict");
+  await page.getByLabel("Apakah orang ini merokok?").selectOption({ label: "Ya" });
   await nextStep.click();
   await expect(page.locator("#results")).toBeVisible({ timeout: 70000 });
-  pass("Recovery after transient API error uses real inference");
+  await expect(page.locator("#profile-tips")).toContainText("rencanakan berhenti");
+  pass("Recovery uses real inference and updates suggestions");
   await page.getByRole("button", { name: "Mulai ulang", exact: true }).click();
   await expect(page.locator("#ageYears")).toHaveValue("");
   await expect(page.locator("#gender")).toHaveValue("");
   await expect(page.locator("#results")).toBeHidden();
-  await expect(page.locator("#profile-name")).toHaveValue("");
   pass("Clear resets all demonstration state");
   expect(errors).toEqual([]);
   pass("No browser runtime errors");

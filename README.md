@@ -63,7 +63,7 @@ npm run build
 npm run test:browser
 ```
 
-The API test suite compares results against outputs computed with the original frozen research implementation on two synthetic profiles, with tolerance `1e-12`. Browser tests verify the three-step assessment, local-only display name, real API inference, age conversion, responsive layouts at 320/390/768/1440 px, the PIP viewer, and error recovery. The failure check injects an HTTP 503 before retrying against the real API.
+The API test suite compares results against outputs computed with the original frozen research implementation on two synthetic profiles, with tolerance `1e-12`. Browser tests verify the three-step assessment, profile-specific suggestions, real API inference, age conversion, responsive layouts at 320/390/768/1440 px, the PIP viewer, and error recovery. The failure check injects an HTTP 503 before retrying against the real API.
 
 For online verification, set `TEST_BASE_URL` to the production URL before running the browser script. It opens a fresh browser context without Vercel cookies or bypass headers. Test timings do not guarantee a newly evicted production instance's cold-start latency.
 

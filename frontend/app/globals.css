@@ -226,3 +226,15 @@ html.motion-off { scroll-behavior: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
+
+.score-card { background: radial-gradient(circle at 85% 12%, #398879, transparent 46%), #20564d; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.score-card strong { color: #ffe197; }
+.profile-tips { padding: 1rem 1.25rem; text-align: left; background: #fbe3a7; border: 2px solid var(--ink); border-radius: 1rem; box-shadow: 4px 4px 0 var(--ink); }
+.profile-tips h4 { margin: 0; }
+.profile-tips ul { margin: .45rem 0 0; padding-inline-start: 1.25rem; }
+.health-guide { scroll-margin-top: 1rem; }
+.health-grid article { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.health-grid article:nth-child(1) { background: #dceee5; }
+.health-grid article:nth-child(2) { background: #fbe3a7; }
+.health-grid article:nth-child(3) { background: #fbd0bd; }
+.health-grid article:nth-child(4) { background: #e9e0f4; }
